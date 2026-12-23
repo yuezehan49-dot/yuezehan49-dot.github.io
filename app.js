@@ -3,7 +3,6 @@
    - True balanced Pinterest Masonry Grid + Live Search & Filter
    - Tian Ruian Atmosphere Modes (D / N / S / R / M + C Chaos Egg)
    - Canvas Ambient Particles (Leaves, Rain, Fireflies) + Web Audio Soundscapes
-   - Persistent Mini Music Player for Real AI Audio Tracks
    - Pin Detail Lightbox & Bilingual (中 / EN) Toggle
    ========================================================================== */
 
@@ -14,9 +13,7 @@
     theme: "D",
     lang: "zh",
     soundOn: false,
-    chaos: false,
-    currentTrackIndex: -1,
-    isPlaying: false
+    chaos: false
   };
 
   const gridEl = document.getElementById("masonry-grid");
@@ -25,17 +22,6 @@
   const searchInput = document.getElementById("search-input");
   const modalEl = document.getElementById("pin-modal");
   const modalBodyEl = document.getElementById("modal-body");
-
-  // Audio player refs
-  const audioEl = document.getElementById("audio-el");
-  const audioBar = document.getElementById("audio-bar");
-  const audioCover = document.getElementById("audio-cover");
-  const audioTitle = document.getElementById("audio-title");
-  const audioSub = document.getElementById("audio-sub");
-  const audioPlayBtn = document.getElementById("audio-play");
-  const audioSeek = document.getElementById("audio-seek");
-
-  const musicPins = window.SITE_PINS.filter((p) => p.type === "music" && p.audioSrc);
 
   // =========================================================================
   // 1. i18n Helper
@@ -102,11 +88,9 @@
 
   function estimateHeight(pin) {
     let h = 140;
-    if (pin.cover) {
-      h += pin.aspectHint === "tall" ? 360 : pin.type === "music" ? 260 : 185;
-    }
+    if (pin.cover) h += 185;
     if (pin.type === "howto") h += 230;
-    if (pin.type === "ship") h += 50;
+    if (pin.type === "ship" || pin.type === "game") h += 55;
     h += Math.min(120, (t(pin.excerpt).length || 0) * 0.7);
     return h;
   }
@@ -117,7 +101,6 @@
     card.setAttribute("data-id", pin.id);
     card.setAttribute("tabindex", "0");
 
-    // Chaos scatter offsets
     card.style.setProperty("--cx", `${(Math.random() - 0.5) * 44}px`);
     card.style.setProperty("--cy", `${(Math.random() - 0.5) * 48}px`);
     card.style.setProperty("--cr", `${(Math.random() - 0.5) * 8}deg`);
@@ -167,34 +150,14 @@
 
     let mediaHtml = "";
     if (pin.cover) {
-      const isCurrentlyPlaying =
-        state.isPlaying &&
-        state.currentTrackIndex >= 0 &&
-        musicPins[state.currentTrackIndex]?.id === pin.id;
-
       mediaHtml = `
         <div class="pin-media">
           <img src="${pin.cover}" alt="${t(pin.title)}" loading="lazy" />
           ${pin.type !== "article" ? `<span class="pin-category-pill">${t(pin.categoryLabel)}</span>` : ""}
           <span class="pin-hover-badge">${t(pin.hoverBadge)}</span>
-          ${
-            pin.type === "novel"
-              ? `<div class="novel-poster-overlay">
-                  <h3>敛 岁</h3>
-                  <p>76.5万字 · 404章 · 沈敛 · 亚洲野猪王</p>
-                </div>`
-              : ""
-          }
-          ${
-            pin.audioSrc
-              ? `<button class="pin-play-btn ${isCurrentlyPlaying ? "is-playing" : ""}" data-play-id="${pin.id}" aria-label="播放音乐">
-                  ${isCurrentlyPlaying ? "❚❚" : "▶"}
-                </button>`
-              : ""
-          }
         </div>
       `;
-    } else if (pin.type === "ship") {
+    } else if (pin.type === "ship" || pin.type === "game") {
       mediaHtml = `
         <div class="ship-banner">
           <span class="ship-code">${pin.date}</span>
@@ -233,14 +196,6 @@
       `;
 
     card.innerHTML = mediaHtml + bodyHtml;
-
-    const playBtn = card.querySelector("[data-play-id]");
-    if (playBtn) {
-      playBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        playTrackByPinId(pin.id);
-      });
-    }
 
     card.addEventListener("click", () => openPinModal(pin.id));
     card.addEventListener("keydown", (e) => {
@@ -294,11 +249,6 @@
     const pin = window.SITE_PINS.find((p) => p.id === pinId);
     if (!pin) return;
 
-    const isPlayingThis =
-      state.isPlaying &&
-      state.currentTrackIndex >= 0 &&
-      musicPins[state.currentTrackIndex]?.id === pin.id;
-
     modalBodyEl.innerHTML = `
       <div class="modal-header-meta">${t(pin.categoryLabel)} · ${pin.date}</div>
       <h2 class="modal-title" id="modal-title">${t(pin.title)}</h2>
@@ -308,35 +258,14 @@
       </div>
       <div class="modal-cta-row">
         ${
-          pin.audioSrc
-            ? `<button class="btn-primary" id="modal-play-track">${
-                isPlayingThis ? "❚❚ 暂停播放" : "▶ 立即试听这首 AI 纯音乐"
-              }</button>`
-            : ""
-        }
-        ${
           pin.repoUrl
-            ? `<a class="btn-primary" href="${pin.repoUrl}" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>`
+            ? `<a class="btn-primary" href="${pin.repoUrl}" target="_blank" rel="noopener">查看项目 / 试玩 ↗</a>`
             : ""
         }
         <button class="btn-secondary" id="modal-filter-similar">查看同类全部卡片</button>
       </div>
     `;
 
-    // Populate novel 8-volume grid if present
-    const volSlot = modalBodyEl.querySelector("#modal-volumes-slot");
-    if (volSlot && window.NOVEL_VOLUMES) {
-      volSlot.innerHTML = window.NOVEL_VOLUMES.map(
-        (v) => `
-        <div class="volume-card">
-          <strong>${v.vol}</strong>
-          <span>${v.chapters}</span>
-          <p style="margin:6px 0 0;font-size:12px;line-height:1.5">${v.desc}</p>
-        </div>`
-      ).join("");
-    }
-
-    // Populate modal howto buttons if present
     const howtoSlot = modalBodyEl.querySelector("#modal-howto-slot");
     if (howtoSlot) {
       const modes = [
@@ -372,17 +301,6 @@
       });
     }
 
-    const modalPlay = modalBodyEl.querySelector("#modal-play-track");
-    if (modalPlay) {
-      modalPlay.addEventListener("click", () => {
-        playTrackByPinId(pin.id);
-        modalPlay.textContent =
-          state.isPlaying && musicPins[state.currentTrackIndex]?.id === pin.id
-            ? "❚❚ 暂停播放"
-            : "▶ 立即试听这首 AI 纯音乐";
-      });
-    }
-
     const modalFilter = modalBodyEl.querySelector("#modal-filter-similar");
     if (modalFilter) {
       modalFilter.addEventListener("click", () => {
@@ -397,11 +315,11 @@
 
   function openAboutModal() {
     modalBodyEl.innerHTML = `
-      <div class="modal-header-meta">ABOUT · 岳泽涵 / 亚洲野猪王</div>
+      <div class="modal-header-meta">ABOUT · 岳泽涵 / Zehan Yue</div>
       <h2 class="modal-title" id="modal-title">${
         state.lang === "zh"
-          ? "你好，我是岳泽涵（亚洲野猪王）"
-          : "Hi, I'm Yue Zehan (亚洲野猪王)"
+          ? "你好，我是岳泽涵（Zehan Yue）"
+          : "Hi, I'm Yue Zehan (Zehan Yue)"
       }</h2>
       <div class="modal-prose">
         <p>${
@@ -411,21 +329,20 @@
         }</p>
         <h3>产品与创作版图</h3>
         <ul>
-          <li><strong>AI 产品与开源项目：</strong>Frame 商品图 Agent、云帆 Work 2.0 办公智能体、余烬宿舍 · Ember Dorm、游戏打击感实验室、南华里七号等。</li>
-          <li><strong>AI 交互范式写作：</strong>在公众号「Z亚洲野猪王」与小红书「豆角咋卖滴」输出 Harness、DAEX、Skill 与每日 AI 观察。</li>
-          <li><strong>长篇东方仙侠小说《敛岁》：</strong>以笔名「亚洲野猪王」完成 404 章、8 卷、76.5 万字东方修仙故事（主角沈敛）。</li>
-          <li><strong>AI 原创纯音乐：</strong>入驻网易云音乐人「亚洲野猪王」，创作氛围电子、国风古筝、冬日 Lo-fi 与极简助眠钢琴。</li>
+          <li><strong>AI 产品与开源工作流：</strong>Frame 商品图 Agent、云帆 Work 2.0 办公智能体、本地多模态 RAG 与 Dify × MCP 工具链。</li>
+          <li><strong>独立游戏与交互实验：</strong>余烬宿舍 · Ember Dorm、游戏打击感实验室、南华里七号（Godot 4.6）、寒潮十四号（Three.js）与体感对战共创《互欧巴》。</li>
+          <li><strong>公众号深度写作：</strong>在公众号「Z亚洲野猪王」与小红书「豆角咋卖滴」输出 Harness、DAEX、Skill 与每日 AI 前线观察。</li>
         </ul>
         <blockquote>联系我：GitHub（yuezehan49-dot）· 邮箱 yuezehan49@gmail.com · 公众号「Z亚洲野猪王」</blockquote>
       </div>
       <div class="modal-cta-row">
         <a class="btn-primary" href="https://github.com/yuezehan49-dot" target="_blank" rel="noopener">访问 GitHub ↗</a>
-        <button class="btn-secondary" id="about-play-demo">▶ 听一首《雪落花间》</button>
+        <button class="btn-secondary" id="about-open-howto">切换氛围模式玩法</button>
       </div>
     `;
 
-    modalBodyEl.querySelector("#about-play-demo")?.addEventListener("click", () => {
-      playTrackByPinId("music-snow-blossoms");
+    modalBodyEl.querySelector("#about-open-howto")?.addEventListener("click", () => {
+      openPinModal("howto-card");
     });
 
     modalEl.classList.remove("hidden");
@@ -438,91 +355,7 @@
   }
 
   // =========================================================================
-  // 4. Audio Player Engine (Real MP3 Tracks)
-  // =========================================================================
-  function playTrackByIndex(idx) {
-    if (idx < 0 || idx >= musicPins.length) return;
-    const track = musicPins[idx];
-    if (state.currentTrackIndex === idx && audioEl.src) {
-      if (audioEl.paused) {
-        audioEl.play().catch(() => {});
-        state.isPlaying = true;
-      } else {
-        audioEl.pause();
-        state.isPlaying = false;
-      }
-      syncAudioUI();
-      return;
-    }
-
-    state.currentTrackIndex = idx;
-    audioEl.src = track.audioSrc;
-    audioCover.src = track.cover;
-    audioTitle.textContent = t(track.title);
-    audioSub.textContent = `亚洲野猪王 · ${track.date}`;
-    audioBar.classList.remove("hidden");
-    audioEl.play().then(() => {
-      state.isPlaying = true;
-      syncAudioUI();
-    }).catch(() => {
-      state.isPlaying = false;
-      syncAudioUI();
-    });
-  }
-
-  function playTrackByPinId(pinId) {
-    const idx = musicPins.findIndex((p) => p.id === pinId);
-    if (idx >= 0) playTrackByIndex(idx);
-  }
-
-  function syncAudioUI() {
-    audioPlayBtn.textContent = state.isPlaying ? "❚❚" : "▶";
-    document.querySelectorAll("[data-play-id]").forEach((btn) => {
-      const pid = btn.getAttribute("data-play-id");
-      const active =
-        state.isPlaying &&
-        state.currentTrackIndex >= 0 &&
-        musicPins[state.currentTrackIndex]?.id === pid;
-      btn.classList.toggle("is-playing", active);
-      btn.textContent = active ? "❚❚" : "▶";
-    });
-  }
-
-  audioEl.addEventListener("timeupdate", () => {
-    if (audioEl.duration) {
-      audioSeek.value = (audioEl.currentTime / audioEl.duration) * 100;
-    }
-  });
-  audioEl.addEventListener("ended", () => {
-    const next = (state.currentTrackIndex + 1) % musicPins.length;
-    playTrackByIndex(next);
-  });
-  audioSeek.addEventListener("input", () => {
-    if (audioEl.duration) {
-      audioEl.currentTime = (audioSeek.value / 100) * audioEl.duration;
-    }
-  });
-  audioPlayBtn.addEventListener("click", () => {
-    if (state.currentTrackIndex < 0) playTrackByIndex(0);
-    else playTrackByIndex(state.currentTrackIndex);
-  });
-  document.getElementById("audio-prev").addEventListener("click", () => {
-    const prev = (state.currentTrackIndex - 1 + musicPins.length) % musicPins.length;
-    playTrackByIndex(prev);
-  });
-  document.getElementById("audio-next").addEventListener("click", () => {
-    const next = (state.currentTrackIndex + 1) % musicPins.length;
-    playTrackByIndex(next);
-  });
-  document.getElementById("audio-close").addEventListener("click", () => {
-    audioEl.pause();
-    state.isPlaying = false;
-    audioBar.classList.add("hidden");
-    syncAudioUI();
-  });
-
-  // =========================================================================
-  // 5. Atmosphere Engine (D/N/S/R/M + C Chaos + Canvas Particles + Web Audio)
+  // 4. Atmosphere Engine (D/N/S/R/M + C Chaos + Canvas Particles + Web Audio)
   // =========================================================================
   const canvas = document.getElementById("ambient-canvas");
   const ctx = canvas.getContext("2d");
@@ -541,7 +374,6 @@
   function seedParticles(mode) {
     particles = [];
     if (mode === "S") {
-      // Drifting summer leaves
       for (let i = 0; i < 24; i++) {
         particles.push({
           x: Math.random() * canvas.width,
@@ -555,7 +387,6 @@
         });
       }
     } else if (mode === "R") {
-      // Gentle rain streaks
       for (let i = 0; i < 65; i++) {
         particles.push({
           x: Math.random() * canvas.width,
@@ -567,7 +398,6 @@
         });
       }
     } else if (mode === "M") {
-      // Moonlight fireflies
       for (let i = 0; i < 28; i++) {
         particles.push({
           x: Math.random() * canvas.width,
@@ -636,7 +466,7 @@
   }
   animateCanvas();
 
-  // Procedural Web Audio Ambient Soundscape (zero external audio needed)
+  // Procedural Web Audio Ambient Soundscape
   let audioCtx = null;
   let noiseGain = null;
   let noiseFilter = null;
@@ -721,7 +551,7 @@
   }
 
   // =========================================================================
-  // 6. Wire UI Events & Keyboard Shortcuts
+  // 5. Wire UI Events & Keyboard Shortcuts
   // =========================================================================
   function setFilter(nextFilter) {
     state.filter = nextFilter;
@@ -813,6 +643,5 @@
     }
   });
 
-  // Initial render
   applyLanguage();
 })();

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>岳泽涵 · 亚洲野猪王 — 个人主页与灵感图板</title>
-  <meta name="description" content="岳泽涵（笔名：亚洲野猪王）的个人介绍网站：AI 工作流实践者、76.5万字东方仙侠《敛岁》作者、网易云 AI 纯音乐人、每日 AI 观察作者。" />
+  <title>岳泽涵 Zehan Yue · AI 产品经理与灵感图板</title>
+  <meta name="description" content="岳泽涵（Zehan Yue）的个人网站：AI 产品经理与独立构建者，展示 AI Agent 产品、独立游戏实验与公众号深度拆解。" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -25,27 +25,22 @@
           <span class="rail-label" data-i18n="nav_all">全部</span>
         </button>
 
+        <button class="rail-btn" data-filter="ship" data-tip-zh="AI 产品" data-tip-en="AI Ships">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span class="rail-label" data-i18n="nav_ships">AI产品</span>
+        </button>
+
+        <button class="rail-btn" data-filter="game" data-tip-zh="游戏实验" data-tip-en="Games">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
+          <span class="rail-label" data-i18n="nav_games">游戏</span>
+        </button>
+
         <button class="rail-btn" data-filter="article" data-tip-zh="日常文章" data-tip-en="Essays">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h6"/></svg>
           <span class="rail-label" data-i18n="nav_articles">文章</span>
         </button>
 
-        <button class="rail-btn" data-filter="music" data-tip-zh="AI 音乐" data-tip-en="AI Music">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M11 18V6l10-2v12"/></svg>
-          <span class="rail-label" data-i18n="nav_music">音乐</span>
-        </button>
-
-        <button class="rail-btn" data-filter="novel" data-tip-zh="《敛岁》小说" data-tip-en="Novel">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v18"/><path d="M3 6.5C6.5 5 9.5 5 12 6.5c2.5-1.5 5.5-1.5 9 0v12c-3.5-1.5-6.5-1.5-9 0-2.5-1.5-5.5-1.5-9 0v-12z"/></svg>
-          <span class="rail-label" data-i18n="nav_novel">小说</span>
-        </button>
-
-        <button class="rail-btn" data-filter="ship" data-tip-zh="AI 实战" data-tip-en="AI Ships">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-          <span class="rail-label" data-i18n="nav_ships">项目</span>
-        </button>
-
-        <button class="rail-btn" data-filter="thought" data-tip-zh="随想碎片" data-tip-en="Thoughts">
+        <button class="rail-btn" data-filter="thought" data-tip-zh="随想与玩法" data-tip-en="Thoughts">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
           <span class="rail-label" data-i18n="nav_thoughts">随想</span>
         </button>
@@ -70,7 +65,7 @@
 
   <!-- Main Workspace -->
   <div class="workspace">
-    <!-- Top Search & Filter Sticky Header (Pinterest Search Pill + Category Tabs + Mode Chip) -->
+    <!-- Top Search & Filter Sticky Header -->
     <header class="topbar">
       <div class="topbar-row">
         <div class="search-wrap">
@@ -79,7 +74,7 @@
             type="search"
             id="search-input"
             class="search-input"
-            placeholder="搜索文章、小说、AI 音乐、Harness 或工作流…"
+            placeholder="搜索 AI 产品、独立游戏、Harness、RAG 或文章…"
             aria-label="搜索内容"
           />
           <kbd class="search-kbd">/</kbd>
@@ -101,38 +96,37 @@
 
       <div class="filter-tabs" role="tablist" aria-label="内容分类筛选">
         <button class="filter-tab is-active" data-filter="all" data-i18n="tab_all">全部灵感</button>
+        <button class="filter-tab" data-filter="ship" data-i18n="tab_ships">AI 产品与工作流</button>
+        <button class="filter-tab" data-filter="game" data-i18n="tab_games">独立游戏与交互</button>
         <button class="filter-tab" data-filter="article" data-i18n="tab_articles">每日 AI 观察</button>
-        <button class="filter-tab" data-filter="ship" data-i18n="tab_ships">AI 实战与工具</button>
-        <button class="filter-tab" data-filter="novel" data-i18n="tab_novel">《敛岁》仙侠</button>
-        <button class="filter-tab" data-filter="music" data-i18n="tab_music">AI 纯音乐</button>
         <button class="filter-tab" data-filter="thought" data-i18n="tab_thoughts">随想与玩法</button>
       </div>
     </header>
 
     <main class="canvas">
-      <!-- Hero Editorial Masthead (Rui + Tian Ruian fusion) -->
+      <!-- Hero Editorial Masthead -->
       <section class="hero" aria-label="个人简介">
         <div class="hero-left">
           <div class="hero-badge-row">
             <span class="status-dot"></span>
-            <span class="mono-label" data-i18n="hero_eyebrow">DIGITAL GARDEN × MASONRY STUDIO · 2026</span>
+            <span class="mono-label" data-i18n="hero_eyebrow">DIGITAL GARDEN × MASONRY STUDIO · BEIJING</span>
           </div>
 
           <div class="hero-title-group">
             <div class="avatar-seal" aria-hidden="true">
-              <span>野猪<br/>之王</span>
+              <span>ZE<br/>HAN</span>
             </div>
             <div>
               <h1 class="hero-name">
                 <span data-i18n="hero_name">岳泽涵</span>
-                <span class="hero-alias" data-i18n="hero_alias">笔名：亚洲野猪王</span>
+                <span class="hero-alias" data-i18n="hero_alias">Zehan Yue · AI 产品经理</span>
               </h1>
-              <p class="hero-role" data-i18n="hero_role">AI 产品经理 · 独立构建者 · 《敛岁》作者与 AI 音乐人</p>
+              <p class="hero-role" data-i18n="hero_role">AI 产品经理 · 独立构建者 · 开源游戏与交互实验作者</p>
             </div>
           </div>
 
           <p class="hero-bio" data-i18n="hero_bio">
-            我用 AI 原生判断定义产品方向，把从模糊洞察到可交互成品的验证周期压缩到最短。从商品图生成 Agent、企业办公智能体到原创像素生存与民俗悬疑游戏，我拿跑在真实代码里的产品说话；同时也在公众号持续输出 AI 交互范式拆解，创作 76.5 万字东方仙侠《敛岁》与 AI 纯音乐。
+            我用 AI 原生判断定义产品方向，把从模糊洞察到可交互成品的验证周期压缩到最短。既有产品团队里承担关键分析与策略判断的训练，也有把想法独立做成完整作品的闭环能力——从商品图生成 Agent、企业办公智能体到原创像素生存与民俗悬疑游戏，我只拿跑在真实代码里的产品说话；并在公众号持续输出深度拆解。
           </p>
 
           <div class="hero-links">
@@ -145,38 +139,27 @@
             <button class="social-chip" data-open-pin="card-xhs">
               <span class="chip-k" data-i18n="chip_xhs">小红书</span> 豆角咋卖滴
             </button>
-            <button class="social-chip" data-open-pin="novel-linsui">
-              <span class="chip-k" data-i18n="chip_fq">番茄小说</span> 亚洲野猪王
-            </button>
-            <button class="social-chip" data-filter-jump="music">
-              <span class="chip-k" data-i18n="chip_wyy">网易云音乐人</span> 亚洲野猪王
-            </button>
+            <a class="social-chip" href="mailto:yuezehan49@gmail.com">
+              <span class="chip-k">Mail</span> yuezehan49@gmail.com
+            </a>
           </div>
         </div>
 
         <!-- Rui-inspired Bento Counters -->
         <div class="hero-bento">
           <button class="bento-card" data-filter-jump="ship">
-            <span class="bento-num">6+</span>
+            <span class="bento-num">4+</span>
             <div class="bento-meta">
-              <strong data-i18n="bento_ship_title">AI 产品与游戏实验</strong>
-              <span data-i18n="bento_ship_sub">Frame · 余烬宿舍 · 打击感实验室 →</span>
+              <strong data-i18n="bento_ship_title">AI 产品与工作流</strong>
+              <span data-i18n="bento_ship_sub">Frame Agent · 云帆 Work 2.0 · MCP →</span>
             </div>
           </button>
 
-          <button class="bento-card" data-open-pin="novel-linsui">
-            <span class="bento-num">76.5万</span>
+          <button class="bento-card" data-filter-jump="game">
+            <span class="bento-num">5</span>
             <div class="bento-meta">
-              <strong data-i18n="bento_novel_title">《敛岁》完本仙侠</strong>
-              <span data-i18n="bento_novel_sub">404 章 · 8 卷因果长卷 →</span>
-            </div>
-          </button>
-
-          <button class="bento-card" data-filter-jump="music">
-            <span class="bento-num">5首</span>
-            <div class="bento-meta">
-              <strong data-i18n="bento_music_title">AI 原创纯音乐</strong>
-              <span data-i18n="bento_music_sub">国风 / 氛围 / 助眠 · 点击试听 →</span>
+              <strong data-i18n="bento_game_title">独立游戏与交互实验</strong>
+              <span data-i18n="bento_game_sub">余烬宿舍 · 打击感实验室 · 南华里七号 →</span>
             </div>
           </button>
 
@@ -187,12 +170,20 @@
               <span data-i18n="bento_art_sub">Harness · DAEX · 前线模型观察 →</span>
             </div>
           </button>
+
+          <button class="bento-card" data-open-pin="howto-card">
+            <span class="bento-num">5种</span>
+            <div class="bento-meta">
+              <strong data-i18n="bento_howto_title">氛围模式与彩蛋</strong>
+              <span data-i18n="bento_howto_sub">D/N/S/R/M 声景切换 + C 键混沌 →</span>
+            </div>
+          </button>
         </div>
       </section>
 
       <!-- Active Filter Banner / Count -->
       <div class="feed-meta">
-        <span class="feed-count" id="feed-count">共展示 18 张灵感卡片</span>
+        <span class="feed-count" id="feed-count">共展示 19 张灵感卡片</span>
         <div class="feed-shortcuts">
           <span class="mono-hint">快捷键：<kbd>D</kbd> 白昼 <kbd>N</kbd> 夜晚 <kbd>S</kbd> 晚夏 <kbd>R</kbd> 雨天 <kbd>M</kbd> 深夜 <kbd>C</kbd> 混沌</span>
         </div>
@@ -211,13 +202,13 @@
       <footer class="site-footer">
         <div class="footer-links">
           <a href="https://github.com/yuezehan49-dot" target="_blank" rel="noopener">GitHub</a>
+          <button class="link-btn" data-filter-jump="ship">AI 产品</button>
+          <button class="link-btn" data-filter-jump="game">独立游戏</button>
           <button class="link-btn" data-open-pin="card-wechat">公众号 · Z亚洲野猪王</button>
           <button class="link-btn" data-open-pin="card-xhs">小红书 · 豆角咋卖滴</button>
-          <button class="link-btn" data-open-pin="novel-linsui">《敛岁》卷纲</button>
-          <button class="link-btn" data-filter-jump="music">AI 音乐电台</button>
           <button class="link-btn" id="footer-about-btn">关于岳泽涵</button>
         </div>
-        <p class="footer-copy">© 2026 岳泽涵（亚洲野猪王）· 用 AI 放大好奇心，把日常变成作品</p>
+        <p class="footer-copy">© 2026 岳泽涵 · Zehan Yue · 只拿跑在真实代码里的产品说话</p>
       </footer>
     </main>
   </div>
@@ -230,26 +221,6 @@
       <div id="modal-body" class="modal-body"></div>
     </div>
   </div>
-
-  <!-- Persistent Mini Audio Player -->
-  <div id="audio-bar" class="audio-bar hidden" aria-label="音乐播放器">
-    <img id="audio-cover" class="audio-cover" src="assets/music/01-starlight.jpg" alt="专辑封面" />
-    <div class="audio-info">
-      <div id="audio-title" class="audio-title">星尘余温</div>
-      <div id="audio-sub" class="audio-sub">亚洲野猪王 · AI 纯音乐</div>
-      <div class="audio-progress-wrap">
-        <input id="audio-seek" type="range" min="0" max="100" value="0" aria-label="播放进度" />
-      </div>
-    </div>
-    <div class="audio-controls">
-      <button class="audio-btn" id="audio-prev" title="上一首">⏮</button>
-      <button class="audio-btn audio-play-btn" id="audio-play" title="播放 / 暂停">▶</button>
-      <button class="audio-btn" id="audio-next" title="下一首">⏭</button>
-      <button class="audio-btn" id="audio-close" title="收起播放器">✕</button>
-    </div>
-  </div>
-
-  <audio id="audio-el" preload="metadata"></audio>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
