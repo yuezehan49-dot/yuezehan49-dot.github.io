@@ -1,34 +1,228 @@
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AgentForge · 智铸台</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%233b5bdb'/><stop offset='100%25' stop-color='%237c3aed'/></linearGradient></defs><rect width='36' height='36' rx='9' fill='url(%23g)'/><path d='M18 7l9 5.2v11.6L18 29l-9-5.2V12.2L18 7z' fill='none' stroke='%23ffffff' stroke-width='2.1' stroke-linejoin='round'/><path d='M18 12.5l4.6 7.5h-9.2L18 12.5z' fill='%23ffffff'/><circle cx='18' cy='23' r='1.7' fill='%23fbbf24'/></svg>" />
-    <meta name="color-scheme" content="light dark" />
-    <script>
-      try {
-        var saved = localStorage.getItem("af:theme")
-        var preferDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-        if (saved === "dark" || (!saved && preferDark)) {
-          document.documentElement.classList.add("dark")
-        }
-      } catch (e) {}
-    </script>
-    <script type="module" crossorigin src="/static/assets/index-DusRB6U1.js"></script>
-    <link rel="stylesheet" crossorigin href="/static/assets/index-DWdEnRUV.css">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script>
-      if (!(window.CSS && CSS.supports("color", "color-mix(in oklab, red, blue)"))) {
-        window.__blueprintUnsupported = true
-        document.getElementById("root").innerHTML =
-          '<div style="max-width:32rem;margin:15vh auto;padding:0 24px;font:16px/1.7 -apple-system,sans-serif;color:#1e293b">' +
-          '<h1 style="font-size:22px">浏览器版本太旧，无法渲染 AgentForge 界面</h1>' +
-          '<p>请将 Safari 升级到 16.4 及以上，或改用最新版 Chrome / Edge 打开当前网址。</p>' +
-          '<p style="color:#64748b">也可以改用终端模式：双击目录里的「启动引擎.command」。</p></div>'
-      }
-    </script>
-  </body>
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="D" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>岳泽涵 Zehan Yue · AI 产品经理与灵感图板</title>
+  <meta name="description" content="岳泽涵（Zehan Yue）的个人网站：AI 产品经理与独立构建者，展示 AI Agent 产品、独立游戏实验与公众号深度拆解。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient dynamic background canvas (leaves / rain / fireflies / dappled shadow) -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="sunlight-dapple" aria-hidden="true"></div>
+
+  <!-- Left Slim Rail (Pinterest-inspired navigation + Tian Ruian atmosphere switchers) -->
+  <aside class="rail" aria-label="主导航">
+    <div class="rail-top">
+      <button class="brand-mark" id="brand-reset" title="岳泽涵 · 回到顶部" aria-label="岳泽涵">
+        <span class="brand-glyph">岳</span>
+      </button>
+
+      <nav class="rail-nav">
+        <button class="rail-btn is-active" data-filter="all" data-tip-zh="全部图板" data-tip-en="All Pins">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg>
+          <span class="rail-label" data-i18n="nav_all">全部</span>
+        </button>
+
+        <button class="rail-btn" data-filter="ship" data-tip-zh="AI 产品" data-tip-en="AI Ships">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span class="rail-label" data-i18n="nav_ships">AI产品</span>
+        </button>
+
+        <button class="rail-btn" data-filter="game" data-tip-zh="游戏实验" data-tip-en="Games">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
+          <span class="rail-label" data-i18n="nav_games">游戏</span>
+        </button>
+
+        <button class="rail-btn" data-filter="article" data-tip-zh="日常文章" data-tip-en="Essays">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h6"/></svg>
+          <span class="rail-label" data-i18n="nav_articles">文章</span>
+        </button>
+
+        <button class="rail-btn" data-filter="thought" data-tip-zh="随想与玩法" data-tip-en="Thoughts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="rail-label" data-i18n="nav_thoughts">随想</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="rail-bottom">
+      <button class="rail-tool" id="lang-toggle" title="切换中英文 (中 / EN)">
+        <span class="mono-tag" id="lang-label">中</span>
+      </button>
+
+      <button class="rail-tool" id="sound-toggle" title="氛围白噪音开关">
+        <svg id="sound-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <svg id="sound-icon-on" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      </button>
+
+      <button class="rail-tool" id="howto-btn" title="氛围切换与玩法 (D / N / S / M / R / C)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- Top Search & Filter Sticky Header -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="搜索 AI 产品、独立游戏、Harness、RAG 或文章…"
+            aria-label="搜索内容"
+          />
+          <kbd class="search-kbd">/</kbd>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="mode-pills" role="group" aria-label="氛围主题切换">
+            <button class="mode-chip is-active" data-theme-set="D" title="D — 白昼 · 暖纸">D 白昼</button>
+            <button class="mode-chip" data-theme-set="N" title="N — 夜晚 · 墨黑">N 夜晚</button>
+            <button class="mode-chip" data-theme-set="S" title="S — 晚夏 · 飘叶 + 森林">S 晚夏</button>
+            <button class="mode-chip" data-theme-set="R" title="R — 雨天 · 冷灰 + 雨声">R 雨天</button>
+            <button class="mode-chip" data-theme-set="M" title="M — 深夜 · 月色 + 虫鸣">M 深夜</button>
+          </div>
+          <button class="mobile-chip-btn" id="mobile-theme-cycle" title="切换氛围主题">D</button>
+          <button class="mobile-chip-btn" id="mobile-lang-toggle" title="切换中英文">中</button>
+          <button class="about-pill" id="open-about-btn" data-i18n="btn_about">关于我</button>
+        </div>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="内容分类筛选">
+        <button class="filter-tab is-active" data-filter="all" data-i18n="tab_all">全部灵感</button>
+        <button class="filter-tab" data-filter="ship" data-i18n="tab_ships">AI 产品与工作流</button>
+        <button class="filter-tab" data-filter="game" data-i18n="tab_games">独立游戏与交互</button>
+        <button class="filter-tab" data-filter="article" data-i18n="tab_articles">每日 AI 观察</button>
+        <button class="filter-tab" data-filter="thought" data-i18n="tab_thoughts">随想与玩法</button>
+      </div>
+    </header>
+
+    <main class="canvas">
+      <!-- Hero Editorial Masthead -->
+      <section class="hero" aria-label="个人简介">
+        <div class="hero-left">
+          <div class="hero-badge-row">
+            <span class="status-dot"></span>
+            <span class="mono-label" data-i18n="hero_eyebrow">DIGITAL GARDEN × MASONRY STUDIO · BEIJING</span>
+          </div>
+
+          <div class="hero-title-group">
+            <div class="avatar-seal" aria-hidden="true">
+              <span>ZE<br/>HAN</span>
+            </div>
+            <div>
+              <h1 class="hero-name">
+                <span data-i18n="hero_name">岳泽涵</span>
+                <span class="hero-alias" data-i18n="hero_alias">Zehan Yue · AI 产品经理</span>
+              </h1>
+              <p class="hero-role" data-i18n="hero_role">AI 产品经理 · 独立构建者 · 开源游戏与交互实验作者</p>
+            </div>
+          </div>
+
+          <p class="hero-bio" data-i18n="hero_bio">
+            我用 AI 原生判断定义产品方向，把从模糊洞察到可交互成品的验证周期压缩到最短。既有产品团队里承担关键分析与策略判断的训练，也有把想法独立做成完整作品的闭环能力——从商品图生成 Agent、企业办公智能体到原创像素生存与民俗悬疑游戏，我只拿跑在真实代码里的产品说话；并在公众号持续输出深度拆解。
+          </p>
+
+          <div class="hero-links">
+            <a class="social-chip" href="https://github.com/yuezehan49-dot" target="_blank" rel="noopener">
+              <span class="chip-k">GitHub</span> yuezehan49-dot ↗
+            </a>
+            <button class="social-chip" data-open-pin="card-wechat">
+              <span class="chip-k" data-i18n="chip_wx">公众号</span> Z亚洲野猪王
+            </button>
+            <button class="social-chip" data-open-pin="card-xhs">
+              <span class="chip-k" data-i18n="chip_xhs">小红书</span> 豆角咋卖滴
+            </button>
+            <a class="social-chip" href="mailto:yuezehan49@gmail.com">
+              <span class="chip-k">Mail</span> yuezehan49@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Rui-inspired Bento Counters -->
+        <div class="hero-bento">
+          <button class="bento-card" data-filter-jump="ship">
+            <span class="bento-num">4+</span>
+            <div class="bento-meta">
+              <strong data-i18n="bento_ship_title">AI 产品与工作流</strong>
+              <span data-i18n="bento_ship_sub">Frame Agent · 云帆 Work 2.0 · MCP →</span>
+            </div>
+          </button>
+
+          <button class="bento-card" data-filter-jump="game">
+            <span class="bento-num">5</span>
+            <div class="bento-meta">
+              <strong data-i18n="bento_game_title">独立游戏与交互实验</strong>
+              <span data-i18n="bento_game_sub">余烬宿舍 · 打击感实验室 · 南华里七号 →</span>
+            </div>
+          </button>
+
+          <button class="bento-card" data-filter-jump="article">
+            <span class="bento-num">日更</span>
+            <div class="bento-meta">
+              <strong data-i18n="bento_art_title">公众号深度拆解</strong>
+              <span data-i18n="bento_art_sub">Harness · DAEX · 前线模型观察 →</span>
+            </div>
+          </button>
+
+          <button class="bento-card" data-open-pin="howto-card">
+            <span class="bento-num">5种</span>
+            <div class="bento-meta">
+              <strong data-i18n="bento_howto_title">氛围模式与彩蛋</strong>
+              <span data-i18n="bento_howto_sub">D/N/S/R/M 声景切换 + C 键混沌 →</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Active Filter Banner / Count -->
+      <div class="feed-meta">
+        <span class="feed-count" id="feed-count">共展示 19 张灵感卡片</span>
+        <div class="feed-shortcuts">
+          <span class="mono-hint">快捷键：<kbd>D</kbd> 白昼 <kbd>N</kbd> 夜晚 <kbd>S</kbd> 晚夏 <kbd>R</kbd> 雨天 <kbd>M</kbd> 深夜 <kbd>C</kbd> 混沌</span>
+        </div>
+      </div>
+
+      <!-- Pinterest-Style Masonry Grid -->
+      <section id="masonry-grid" class="masonry-grid" aria-live="polite"></section>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="empty-state hidden">
+        <p data-i18n="empty_msg">没有找到匹配的卡片，试试清空关键词或切换分类。</p>
+        <button class="reset-btn" id="clear-filters-btn" data-i18n="empty_reset">显示全部卡片</button>
+      </div>
+
+      <!-- Rui-style Clean Footer -->
+      <footer class="site-footer">
+        <div class="footer-links">
+          <a href="https://github.com/yuezehan49-dot" target="_blank" rel="noopener">GitHub</a>
+          <button class="link-btn" data-filter-jump="ship">AI 产品</button>
+          <button class="link-btn" data-filter-jump="game">独立游戏</button>
+          <button class="link-btn" data-open-pin="card-wechat">公众号 · Z亚洲野猪王</button>
+          <button class="link-btn" data-open-pin="card-xhs">小红书 · 豆角咋卖滴</button>
+          <button class="link-btn" id="footer-about-btn">关于岳泽涵</button>
+        </div>
+        <p class="footer-copy">© 2026 岳泽涵 · Zehan Yue · 只拿跑在真实代码里的产品说话</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Pin Detail / Longform Reader Lightbox Modal -->
+  <div id="pin-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <button class="modal-close" id="modal-close" aria-label="关闭窗口">✕</button>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>

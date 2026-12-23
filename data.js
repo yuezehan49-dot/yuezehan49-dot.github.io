@@ -227,6 +227,34 @@ window.SITE_PINS = [
     `
   },
   {
+    id: "art-nov29-bot-roles",
+    type: "article",
+    categoryLabel: { zh: "每日观察 · Bot 分工", en: "Daily Field Note" },
+    title: {
+      zh: "马斯克让 Bot 像公司一样分工，这件事我已经在做了",
+      en: "Musk Wants Bots Split Like Company Roles — I Already Work This Way"
+    },
+    date: "2026-11-29 · 公众号 · Z亚洲野猪王",
+    cover: "assets/articles/nov29-bot-roles.jpg",
+    excerpt: {
+      zh: "一个 Bot 什么都管，就会开始漏球。给每个 Bot 一个专门的岗位，再让一个统筹 Bot 盯进度，真正难的是把岗位之间的边界写清楚。",
+      en: "One bot handling everything starts dropping balls. Give each bot a specific role, let a coordinator track progress, and write down the boundaries between roles."
+    },
+    tags: ["Grok Bot", "多 Bot 分工", "Agent 协作", "公众号"],
+    hoverBadge: { zh: "阅读文章摘要", en: "Read Summary" },
+    bodyHtml: `
+      <p>马斯克连续在讲怎么用 Grok Bot：给每个 Bot 一个专门的角色，像公司里的岗位一样，再让一个管理 Bot 去盯进度、做协调。一个人什么都扔给同一个 Bot，它就会开始漏事。</p>
+      <h3>核心看点</h3>
+      <ul>
+        <li><strong>先分工，再统筹：</strong>作者自己搭了一组按「名字 · 职能」分开的 Bot，知识只放在一处，个人管理只记待办和进度，统筹负责分工和盯进度。</li>
+        <li><strong>分工之后，真正难的是边界：</strong>谁能改正文、谁只能记进度，这些不是模型聪不聪明的问题，而是有没有事先把岗位写清楚。</li>
+        <li><strong>对做产品的人：</strong>把 Bot 当成岗位，就要回答输入是什么、输出是什么、出了错谁来认、和别的岗位怎么交接。</li>
+      </ul>
+      <img class="modal-cover" src="assets/articles/nov29-bot-desks.jpg" alt="每张桌子只对一件事负责" />
+      <p><strong>GitHub 专栏原文：</strong><a href="https://github.com/yuezehan49-dot/wechat-articles/blob/main/%E6%AF%8F%E6%97%A5AI%E8%A7%82%E5%AF%9F/2026-11-29-01-%E9%A9%AC%E6%96%AF%E5%85%8B%E8%AE%A9Bot%E5%83%8F%E5%85%AC%E5%8F%B8%E4%B8%80%E6%A0%B7%E5%88%86%E5%B7%A5/%E6%96%87%E7%AB%A0.md" target="_blank" rel="noopener">马斯克让 Bot 像公司一样分工，这件事我已经在做了 ↗</a></p>
+    `,
+  },
+  {
     id: "art-dec22",
     type: "article",
     categoryLabel: { zh: "每日观察 · 行业切面", en: "Daily Field Note" },
