@@ -1,0 +1,1371 @@
+/* ==========================================================================
+   Design System: Warm Editorial Paper (rui.juzi.bot)
+                × Atmospheric Craft (tianruian.com)
+                × Masonry Discovery Grid (pinterest.com)
+   ========================================================================== */
+
+:root {
+  --bg: #f8f6f1;
+  --surface: #ffffff;
+  --surface-soft: #f1eee7;
+  --surface-hover: #fbfaf7;
+  --ink: #1e1d1b;
+  --ink-soft: #4a4742;
+  --ink-mute: #7c776f;
+  --rule: #e6e2d8;
+  --accent: #d26911;
+  --accent-soft: rgba(210, 105, 17, 0.12);
+  --shadow-sm: 0 2px 10px rgba(30, 29, 27, 0.04);
+  --shadow-md: 0 12px 32px rgba(30, 29, 27, 0.08);
+  --shadow-lg: 0 24px 64px rgba(18, 17, 15, 0.18);
+  --rail-w: 72px;
+  --radius-card: 16px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "PingFang SC", monospace;
+}
+
+/* Atmosphere Modes (Tian Ruian homage) */
+html[data-theme="N"] {
+  --bg: #0c0c0e;
+  --surface: #151518;
+  --surface-soft: #1d1d22;
+  --surface-hover: #1b1b20;
+  --ink: #edeae3;
+  --ink-soft: #b8b3aa;
+  --ink-mute: #7c7870;
+  --rule: #28282f;
+  --accent: #e88934;
+  --accent-soft: rgba(232, 137, 52, 0.16);
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="S"] {
+  --bg: #eef2ea;
+  --surface: #fafcf8;
+  --surface-soft: #e2e9db;
+  --surface-hover: #f3f7ef;
+  --ink: #1d261f;
+  --ink-soft: #435246;
+  --ink-mute: #6d7e70;
+  --rule: #d3ded0;
+  --accent: #2f7d4e;
+  --accent-soft: rgba(47, 125, 78, 0.12);
+}
+
+html[data-theme="R"] {
+  --bg: #e7ecf0;
+  --surface: #f8fafc;
+  --surface-soft: #dce3ea;
+  --surface-hover: #f0f4f8;
+  --ink: #18222b;
+  --ink-soft: #42505d;
+  --ink-mute: #6c7b89;
+  --rule: #cdd6df;
+  --accent: #2b6b94;
+  --accent-soft: rgba(43, 107, 148, 0.12);
+}
+
+html[data-theme="M"] {
+  --bg: #0b101b;
+  --surface: #121928;
+  --surface-soft: #192235;
+  --surface-hover: #172033;
+  --ink: #e5ebf6;
+  --ink-soft: #a5b2c9;
+  --ink-mute: #6a7994;
+  --rule: #232f48;
+  --accent: #d9ac56;
+  --accent-soft: rgba(217, 172, 86, 0.16);
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  transition: background-color 0.45s ease, color 0.35s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Ambient Canvas & Sunlight Dapple (Tian Ruian craft) */
+#ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sunlight-dapple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 52vw;
+  height: 75vh;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.42;
+  background:
+    radial-gradient(ellipse 35% 22% at 18% 18%, rgba(255, 245, 224, 0.55), transparent 70%),
+    radial-gradient(ellipse 26% 18% at 32% 36%, rgba(160, 145, 120, 0.12), transparent 65%),
+    radial-gradient(ellipse 30% 24% at 14% 55%, rgba(140, 125, 100, 0.1), transparent 70%);
+  transition: opacity 0.5s ease;
+}
+
+html[data-theme="N"] .sunlight-dapple,
+html[data-theme="M"] .sunlight-dapple {
+  opacity: 0.15;
+  background: radial-gradient(ellipse 40% 35% at 20% 18%, rgba(140, 165, 220, 0.16), transparent 70%);
+}
+
+/* ==========================================================================
+   Left Slim Rail (Pinterest Navigation)
+   ========================================================================== */
+.rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--rail-w);
+  background: var(--surface);
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 8px;
+  z-index: 40;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.rail-top, .rail-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--ink);
+  color: var(--surface);
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.3s ease;
+}
+
+.brand-mark:hover {
+  transform: scale(1.06) rotate(-3deg);
+  background: var(--accent);
+}
+
+.brand-glyph {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.rail-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.rail-btn {
+  width: 52px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--ink-mute);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.rail-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.rail-label {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.rail-btn:hover {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.rail-btn.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.rail-tool {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.rail-tool svg {
+  width: 18px;
+  height: 18px;
+}
+
+.rail-tool:hover {
+  background: var(--surface-soft);
+  border-color: var(--rule);
+  color: var(--ink);
+}
+
+.rail-tool.is-on {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Main Workspace & Sticky Topbar (Pinterest Pill Search + Category Tabs)
+   ========================================================================== */
+.workspace {
+  margin-left: var(--rail-w);
+  min-height: 100vh;
+  position: relative;
+  z-index: 3;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 14px 32px 10px;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+}
+
+.topbar-row {
+  max-width: 1480px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.search-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  width: 17px;
+  height: 17px;
+  color: var(--ink-mute);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--surface-soft);
+  padding: 0 44px 0 42px;
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input::placeholder {
+  color: var(--ink-mute);
+}
+
+.search-input:focus {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.search-kbd {
+  position: absolute;
+  right: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  color: var(--ink-mute);
+  pointer-events: none;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.mode-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--rule);
+}
+
+.mode-chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: var(--ink-mute);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.mode-chip:hover {
+  color: var(--ink);
+}
+
+.mode-chip.is-active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+
+.about-pill {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.mobile-chip-btn {
+  display: none;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.about-pill:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+.filter-tabs {
+  max-width: 1480px;
+  margin: 10px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.filter-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-tab {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.filter-tab:hover {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.filter-tab.is-active {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* ==========================================================================
+   Main Canvas & Hero Editorial Masthead (Rui + Tian Ruian)
+   ========================================================================== */
+.canvas {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 24px 32px 72px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 26px 28px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-mute);
+}
+
+.hero-title-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.avatar-seal {
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 72%, #221d1a) 100%);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 18px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.hero-name {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.hero-alias {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.hero-role {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ink-mute);
+}
+
+.hero-bio {
+  margin: 0 0 16px;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--ink-soft);
+  max-width: 640px;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  background: var(--surface-soft);
+  border: 1px solid var(--rule);
+  color: var(--ink-soft);
+  transition: all 0.2s ease;
+}
+
+.social-chip:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.chip-k {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-mute);
+}
+
+/* Bento 2x2 Counters (Rui-inspired) */
+.hero-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bento-card {
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.bento-num {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.bento-meta strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.bento-meta span {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+
+/* Feed Meta Bar */
+.feed-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 0 2px;
+}
+
+.feed-count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-mute);
+}
+
+.mono-hint {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-mute);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mono-hint kbd {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   Pinterest-Style Masonry Waterfall Grid
+   ========================================================================== */
+.masonry-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.masonry-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pin-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    transform 0.32s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.32s ease,
+    border-color 0.25s ease;
+  will-change: transform;
+}
+
+.pin-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--rule));
+}
+
+/* Chaos Easter Egg (C key) */
+body.is-chaos .pin-card {
+  transform: translate(var(--cx, 0px), var(--cy, 0px)) rotate(var(--cr, 0deg));
+  transition: transform 0.75s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pin-media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--surface-soft);
+}
+
+.pin-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.pin-card:hover .pin-media img {
+  transform: scale(1.03);
+}
+
+.pin-hover-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(20, 19, 18, 0.78);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: all 0.22s ease;
+  z-index: 2;
+}
+
+.pin-card:hover .pin-hover-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pin-category-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  z-index: 2;
+}
+
+/* Music Play Overlay Button */
+.pin-play-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  z-index: 3;
+}
+
+.pin-play-btn:hover {
+  transform: scale(1.08);
+}
+
+.pin-play-btn.is-playing {
+  background: var(--ink);
+  animation: pulse-ring 1.8s infinite;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(210, 105, 17, 0.5); }
+  70% { box-shadow: 0 0 0 12px rgba(210, 105, 17, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(210, 105, 17, 0); }
+}
+
+.pin-body {
+  padding: 15px 16px 16px;
+}
+
+.pin-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-mute);
+}
+
+.pin-title {
+  margin: 0 0 7px;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--ink);
+}
+
+.pin-card.type-novel .pin-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+}
+
+.pin-excerpt {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.pin-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pin-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--ink-mute);
+}
+
+/* Special Typography / Monospace Thought Cards (Tian Ruian homage) */
+.pin-card.type-thought {
+  background: var(--surface-soft);
+}
+
+.thought-quote {
+  padding: 20px 18px 16px;
+}
+
+.thought-quote blockquote {
+  margin: 0 0 12px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+/* Interactive Howto Playground Card */
+.pin-card.type-howto {
+  background: var(--surface);
+  border: 1px dashed var(--accent);
+}
+
+.howto-box {
+  padding: 18px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.howto-title {
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.howto-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.howto-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  text-align: left;
+  font-size: 12px;
+  color: var(--ink-soft);
+  transition: all 0.2s ease;
+}
+
+.howto-item:hover,
+.howto-item.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.howto-key {
+  font-weight: 700;
+  min-width: 18px;
+}
+
+/* Novel Overlay Card */
+.novel-poster-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 36px 18px 18px;
+  background: linear-gradient(to top, rgba(12, 12, 15, 0.92) 0%, rgba(12, 12, 15, 0.45) 65%, transparent 100%);
+  color: #f6f3ec;
+}
+
+.novel-poster-overlay h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  letter-spacing: 0.08em;
+}
+
+.novel-poster-overlay p {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.86;
+}
+
+/* Ship Card Header Graphic */
+.ship-banner {
+  padding: 18px 18px 14px;
+  background: linear-gradient(135deg, var(--surface-soft) 0%, color-mix(in srgb, var(--accent) 10%, var(--surface)) 100%);
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ship-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Empty State & Footer
+   ========================================================================== */
+.empty-state {
+  text-align: center;
+  padding: 64px 20px;
+  color: var(--ink-mute);
+}
+
+.reset-btn {
+  margin-top: 10px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.site-footer {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+
+.footer-links a:hover,
+.footer-links .link-btn:hover {
+  color: var(--accent);
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+
+/* ==========================================================================
+   Modal Lightbox (Pinterest Pin Modal + Rui Longform Reader)
+   ========================================================================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 12, 14, 0.62);
+  backdrop-filter: blur(6px);
+}
+
+.modal-dialog {
+  position: relative;
+  width: min(920px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+  padding: 30px 34px;
+  z-index: 2;
+  animation: modal-in 0.24s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  z-index: 5;
+}
+
+.modal-close:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.modal-header-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.modal-title {
+  margin: 0 0 16px;
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.modal-cover {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  border-radius: 14px;
+  margin: 0 auto 22px;
+  border: 1px solid var(--rule);
+  background: var(--surface-soft);
+}
+
+.modal-prose {
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+
+.modal-prose h3 {
+  margin: 22px 0 8px;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.modal-prose p {
+  margin: 0 0 12px;
+}
+
+.modal-prose blockquote {
+  margin: 14px 0;
+  padding: 10px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-soft);
+  border-radius: 0 10px 10px 0;
+  color: var(--ink);
+}
+
+.modal-prose ul {
+  padding-left: 20px;
+  margin: 8px 0 14px;
+}
+
+.volume-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.volume-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--rule);
+}
+
+.volume-card strong {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.volume-card span {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-mute);
+}
+
+.modal-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-primary {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.btn-secondary {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Persistent Mini Audio Player
+   ========================================================================== */
+.audio-bar {
+  position: fixed;
+  bottom: 20px;
+  right: 24px;
+  z-index: 55;
+  width: min(400px, calc(100vw - 32px));
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.audio-cover {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.audio-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.audio-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audio-sub {
+  font-size: 11.5px;
+  color: var(--ink-mute);
+}
+
+.audio-progress-wrap input[type="range"] {
+  width: 100%;
+  height: 4px;
+  accent-color: var(--accent);
+  margin-top: 4px;
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.audio-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.audio-btn:hover {
+  background: var(--surface-soft);
+}
+
+.audio-play-btn {
+  background: var(--accent);
+  color: #fff;
+}
+
+.audio-play-btn:hover {
+  background: var(--accent);
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   Responsive Design (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .mode-pills {
+    display: none;
+  }
+  .mobile-chip-btn {
+    display: inline-grid;
+    place-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --rail-w: 0px;
+  }
+
+  .search-kbd {
+    display: none;
+  }
+
+  .search-input {
+    padding: 0 14px 0 38px;
+  }
+
+  .rail {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 62px;
+    flex-direction: row;
+    padding: 4px 10px;
+    border-right: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .rail-top {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .brand-mark,
+  .rail-bottom {
+    display: none;
+  }
+
+  .rail-nav {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .rail-btn {
+    width: auto;
+    padding: 6px 10px;
+  }
+
+  .workspace {
+    margin-left: 0;
+    padding-bottom: 72px;
+  }
+
+  .topbar {
+    padding: 12px 16px 8px;
+  }
+
+  .canvas {
+    padding: 16px 16px 48px;
+  }
+
+  .hero {
+    padding: 18px 16px;
+  }
+
+  .hero-name {
+    font-size: 22px;
+  }
+
+  .hero-bento {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .modal-dialog {
+    padding: 20px 18px;
+  }
+
+  .audio-bar {
+    bottom: 72px;
+    right: 16px;
+  }
+}
