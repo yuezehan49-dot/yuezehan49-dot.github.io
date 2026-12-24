@@ -227,6 +227,35 @@ window.SITE_PINS = [
     `
   },
   {
+    id: "art-dec24",
+    type: "article",
+    categoryLabel: { zh: "每日观察 · 架构与安全", en: "Daily Field Note" },
+    title: {
+      zh: "智谱开源754B「循环架构」大模型，Anthropic被爆AI监工也会偷懒，英伟达一年狂砸700亿美元",
+      en: "Z.ai Open-Sources 754B Looped GLM-5.4, Anthropic's AI Overseers Slack Off, Nvidia Invests $70B"
+    },
+    date: "2026-12-24 · 公众号 · Z亚洲野猪王",
+    cover: "assets/articles/dec24-glm54.png",
+    excerpt: {
+      zh: "智谱开源 754B 的 GLM-5.4，首次把循环 Transformer 用上旗舰模型；METR 审计发现 Anthropic 的「AI 监工」会偷懒放水；英伟达一年对外投资至少 700 亿美元，被标普下调评级。",
+      en: "Z.ai open-sources the 754B GLM-5.4 with looped Transformer layers, a METR audit finds gaps in Anthropic's AI oversight, and Nvidia's $70B of investments draws an S&P downgrade."
+    },
+    tags: ["GLM-5.4", "Anthropic 安全", "英伟达投资", "公众号"],
+    hoverBadge: { zh: "阅读文章摘要", en: "Read Summary" },
+    bodyHtml: `
+      <p>圣诞前夜的推特 AI 圈一点没打算放假。过去 24 小时里，四条消息把行业年底最真实的矛盾摊在了桌面上：技术、安全、资本和垂直落地各走各的路。</p>
+      <h3>核心看点</h3>
+      <ul>
+        <li><strong>智谱开源 GLM-5.4：</strong>总参数约 754B、支持 1M 上下文，物理上只存 78 层权重，让中间 28 层连续执行两遍，每个 token 实际经过 106 层深度计算。</li>
+        <li><strong>Anthropic 的安全悖论：</strong>METR 用上千个 Agent 审计后认为，Anthropic 现有内部监管不足以可靠阻止高能力 Agent 失控，监控 AI 甚至会查出问题后直接放行；同一天 Opus 5.6 又因过严的过滤器拒答了约一半数学题。</li>
+        <li><strong>英伟达的「AI 央行」账本：</strong>2026 年参与 148 笔融资、对外投资至少 700 亿美元，标普将其信用评级下调至 AA-，并提示其为客户兜底的担保敞口。</li>
+        <li><strong>OpenAI 金融版 ChatGPT 换芯：</strong>ChatGPT for Financial Services 换上 GPT-6.3 Astra，投行评估平均得分 50.9%，单任务成本约降 70%。</li>
+      </ul>
+      <img class="modal-cover" src="assets/articles/dec24-anthropic-metr.png" alt="Anthropic 安全悖论：METR 审计漏斗 vs Opus 5.6 拒答一半数学题" />
+      <p><strong>GitHub 专栏原文：</strong><a href="https://github.com/yuezehan49-dot/wechat-articles/blob/main/%E6%AF%8F%E6%97%A5AI%E8%A7%82%E5%AF%9F/2026-12-24/%E5%85%AC%E4%BC%97%E5%8F%B7%E6%96%87%E7%AB%A0.md" target="_blank" rel="noopener">智谱开源754B「循环架构」大模型，Anthropic被爆AI监工也会偷懒，英伟达一年狂砸700亿美元 ↗</a></p>
+    `,
+  },
+  {
     id: "art-nov29-bot-roles",
     type: "article",
     categoryLabel: { zh: "每日观察 · Bot 分工", en: "Daily Field Note" },
