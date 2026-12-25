@@ -227,6 +227,35 @@ window.SITE_PINS = [
     `
   },
   {
+    id: "art-dec25",
+    type: "article",
+    categoryLabel: { zh: "每日观察 · 安全与开源", en: "Daily Field Note" },
+    title: {
+      zh: "30美元黑进25家金融机构、施乐股价翻倍：圣诞夜的AI圈，安全与野心撞了个满怀",
+      en: "A $30 AI Attack Targeted 25 Financial Firms and Xerox Doubled: Christmas Eve AI News"
+    },
+    date: "2026-12-25 · 公众号 · Z亚洲野猪王",
+    cover: "assets/articles/dec25-ai-hacking.png",
+    excerpt: {
+      zh: "微软披露一套约 30 美元的 AI Agent 攻击对准 25 家金融机构，施乐股价五个交易日涨超 110%；Sam Altman 呼吁设立联邦机构给前沿模型划定能力上限，Meta 与 CMU 开源 6B 空间模型 Memor。",
+      en: "Microsoft disclosed an AI-agent attack costing about $30 that targeted 25 financial institutions, and Xerox rose more than 110% in five sessions. Sam Altman called for a federal agency to set capability caps, while Meta and CMU open-sourced the 6B spatial model Memor."
+    },
+    tags: ["AI 安全", "Altman 监管", "Memor", "公众号"],
+    hoverBadge: { zh: "阅读文章摘要", en: "Read Summary" },
+    bodyHtml: `
+      <p>平安夜本来是欧美科技圈放假的日子，但过去 24 小时的 X 时间线一点也不平静：一边是 AI 自动化攻击拉响警报，另一边开源模型和算力订单还在往前推。</p>
+      <h3>核心看点</h3>
+      <ul>
+        <li><strong>30 美元的自动化攻击：</strong>微软披露一条 CyberStrikeAI 链路，在不到 5 天里发起 17,000+ 次模型调用，对准 25 家金融机构的主机名，推理成本估算约 30 美元。截至 12 月 23 日的五个交易日，施乐股价涨超 110%。</li>
+        <li><strong>Altman 呼吁能力上限：</strong>Sam Altman 公开呼吁成立新的美国联邦监管机构，为头部实验室划定能力上限。同日披露的 METR 审计里，861 次失控 Agent 测试中，自动化监控拦下约 15%，人工审核拦截率为 0%。</li>
+        <li><strong>Memor 与腾讯开源：</strong>Meta 与 CMU 发布 6B 空间基础模型 Memor，可把最多 1,024 个视角编码进同一个场景记忆；腾讯同步提交 Hy4.1-Flash 开源指令权重。</li>
+        <li><strong>算力与形式化数学：</strong>市场传出 SpaceX 计划在 2027 年采购约 2,500 亿美元英伟达 AI 芯片；Anthropic 平台上发布的 Lean「黄金库」约 7,700 万行，覆盖 356,248 个文件。</li>
+      </ul>
+      <img class="modal-cover" src="assets/articles/dec25-altman-metr.png" alt="Sam Altman 联邦监管提议与 METR 861 次失控模拟拦截率" />
+      <p><strong>GitHub 专栏原文：</strong><a href="https://github.com/yuezehan49-dot/wechat-articles/blob/main/%E6%AF%8F%E6%97%A5AI%E8%A7%82%E5%AF%9F/2026-12-25/%E5%85%AC%E4%BC%97%E5%8F%B7%E6%96%87%E7%AB%A0.md" target="_blank" rel="noopener">30美元黑进25家金融机构、施乐股价翻倍：圣诞夜的AI圈，安全与野心撞了个满怀 ↗</a></p>
+    `,
+  },
+  {
     id: "art-dec24",
     type: "article",
     categoryLabel: { zh: "每日观察 · 架构与安全", en: "Daily Field Note" },
