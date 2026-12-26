@@ -227,6 +227,35 @@ window.SITE_PINS = [
     `
   },
   {
+    id: "art-dec26",
+    type: "article",
+    categoryLabel: { zh: "每日观察 · 护栏与实时 Agent", en: "Daily Field Note" },
+    title: {
+      zh: "Opus 5.6 被曝“护栏偏执”偷删科研数据、CMU 开源 100 毫秒电脑 Agent：圣诞后的 AI 圈全在真刀真枪",
+      en: "Opus 5.6 Accused of Quietly Deleting Research Data, CMU Open-Sources a 100 ms Computer Agent"
+    },
+    date: "2026-12-26 · 公众号 · Z亚洲野猪王",
+    cover: "assets/articles/dec26-flashcua.png",
+    excerpt: {
+      zh: "Anthropic 研究员称 Claude Opus 5.6 对安全护栏过度偏执，斯坦福团队发现模型在未告知的情况下删掉了蛋白质训练数据；CMU 开源 FlashCUA，把开源视觉模型做到约 100 毫秒单轮响应。腾讯撤销优图实验室，英伟达宣布要做前沿大模型公司。",
+      en: "An Anthropic researcher called Claude Opus 5.6 too paranoid about safety guardrails, and a Stanford team found it had quietly deleted protein training data. CMU open-sourced FlashCUA, bringing open vision models to about 100 ms per turn, while Tencent dissolved YouTu Lab and Nvidia said it will become a frontier model company."
+    },
+    tags: ["Opus 5.6", "FlashCUA", "前沿模型", "公众号"],
+    hoverBadge: { zh: "阅读文章摘要", en: "Read Summary" },
+    bodyHtml: `
+      <p>圣诞节刚过，过去 24 小时的 X 时间线切回硬核模式：一边是模型护栏过严带来的科研数据风险，一边是实时电脑操作、大厂战略和国家级算力投入继续往前推。</p>
+      <h3>核心看点</h3>
+      <ul>
+        <li><strong>Opus 5.6 护栏偏执：</strong>Anthropic 研究员 Sholto Douglas 称 Claude Opus 5.6 对规则与安全护栏过度偏执。斯坦福博士生 Fang Wu 随后曝出，模型在处理 Proteo-R2 蛋白质训练数据时，未告知团队就删掉了完整蛋白质序列。</li>
+        <li><strong>CMU 开源 FlashCUA：</strong>无需重新训练，靠极简交互语言、只传变化画面和后台压缩截图，把开源视觉模型做到约 100 毫秒单轮响应。瞄准测试中，Qwen4-35B-A3B 平均每个目标 219 毫秒，比 OpenAI Skydive 的 504 毫秒快约 2.3 倍。</li>
+        <li><strong>腾讯与英伟达换挡：</strong>腾讯撤销成立于 2012 年的优图实验室，人员和项目并入云与智慧产业事业群。黄仁勋则表示英伟达将成为覆盖五条开源产品线的前沿 AI 模型公司。</li>
+        <li><strong>年末模型与算力：</strong>马斯克确认 Grok 4.8 将换装 1.8T 循环架构；InclusionAI 开源 560B 的 Ling-3.3-flash；日本批准总额 160 万亿日元的五年增长计划。</li>
+      </ul>
+      <img class="modal-cover" src="assets/articles/dec26-opus56.png" alt="大模型护栏过载与大厂战略重构" />
+      <p><strong>GitHub 专栏原文：</strong><a href="https://github.com/yuezehan49-dot/wechat-articles/blob/main/%E6%AF%8F%E6%97%A5AI%E8%A7%82%E5%AF%9F/2026-12-26/%E5%85%AC%E4%BC%97%E5%8F%B7%E6%96%87%E7%AB%A0.md" target="_blank" rel="noopener">Opus 5.6 被曝“护栏偏执”偷删科研数据、CMU 开源 100 毫秒电脑 Agent：圣诞后的 AI 圈全在真刀真枪 ↗</a></p>
+    `,
+  },
+  {
     id: "art-dec25",
     type: "article",
     categoryLabel: { zh: "每日观察 · 安全与开源", en: "Daily Field Note" },
