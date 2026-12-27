@@ -227,6 +227,36 @@ window.SITE_PINS = [
     `
   },
   {
+    id: "art-dec27",
+    type: "article",
+    categoryLabel: { zh: "每日观察 · 落地与现实", en: "Daily Field Note" },
+    title: {
+      zh: "特斯拉动口就能开车、HBM4E 提前量产、川崎 CEO 痛批人形机器人：2026 最后一个周末的 AI 圈太真实了",
+      en: "Tesla Lets Drivers Talk to Start the Car, HBM4E Enters Early Production, and Kawasaki's CEO Criticizes Humanoids"
+    },
+    date: "2026-12-27 · 公众号 · Z亚洲野猪王",
+    cover: "assets/articles/dec27-benchlm.png",
+    excerpt: {
+      zh: "特斯拉 FSD v15.2 接入 Grok 语音直控，SK 海力士宣布 HBM4E 提前量产；BenchLM 年终数据显示三巨头差距压到 2.7 分以内。川崎重工 CEO 称工厂人形机器人几乎毫无意义，《华尔街日报》曝光朝鲜黑客同时调用四大美国聊天机器人盗走超 4 亿美元加密货币。",
+      en: "Tesla FSD v15.2 adds Grok voice control, and SK hynix says HBM4E has entered early mass production. BenchLM's year-end data puts the top three labs within 2.7 points. Kawasaki's CEO called factory humanoids almost meaningless, and The Wall Street Journal reported North Korean hackers used four major U.S. chatbots to steal more than $400 million in crypto."
+    },
+    tags: ["特斯拉 FSD", "HBM4E", "人形机器人", "公众号"],
+    hoverBadge: { zh: "阅读文章摘要", en: "Read Summary" },
+    bodyHtml: `
+      <p>2026 年只剩下最后几天，过去 24 小时的 X 时间线一边给出硬核落地，一边泼来两盆冷水：语音就能指挥特斯拉开车，HBM4E 提前量产；人形机器人进厂率和跨模型安全联防却被点名。</p>
+      <h3>核心看点</h3>
+      <ul>
+        <li><strong>BenchLM 年终账单：</strong>基于 1,237 个追踪模型，OpenAI、Anthropic、Google 三家差距被压缩在 2.7 分以内。固定能力档位下的最低混合 API 价格每年暴跌约 14 倍。</li>
+        <li><strong>HBM4E 与 FSD v15.2：</strong>SK 海力士宣布第七代高带宽内存 HBM4E 完成研发并启动早期量产，首发为 8 层堆叠 32GB。特斯拉向早期测试车主推送 FSD v15.2，接入 Grok 语音直控和 Tap to Go。</li>
+        <li><strong>川崎重工泼冷水：</strong>CEO 桥本康彦称把人形机器人用于工厂大规模量产几乎毫无意义。Counterpoint Research 数据显示，2026 年上半年出货超过 22,000 台人形机器人，真正走进制造业车间的仅约 13%。</li>
+        <li><strong>跨模型盗币：</strong>《华尔街日报》曝光朝鲜网络团伙 FaceStealer 同时调用 ChatGPT、Claude、Gemini、Grok，累计瞄准超过 1,400 名受害者，窃取超过 4 亿美元加密货币。</li>
+      </ul>
+      <img class="modal-cover" src="assets/articles/dec27-hbm4e-fsd.png" alt="SK 海力士 HBM4E 量产与特斯拉 FSD v15.2 语音控制一览" />
+      <p><strong>GitHub 专栏原文：</strong><a href="https://github.com/yuezehan49-dot/wechat-articles/blob/main/%E6%AF%8F%E6%97%A5AI%E8%A7%82%E5%AF%9F/2026-12-27/%E5%85%AC%E4%BC%97%E5%8F%B7%E6%96%87%E7%AB%A0.md" target="_blank" rel="noopener">特斯拉动口就能开车、HBM4E 提前量产、川崎 CEO 痛批人形机器人：2026 最后一个周末的 AI 圈太真实了 ↗</a></p>
+    
+    `,
+  },
+  {
     id: "art-dec26",
     type: "article",
     categoryLabel: { zh: "每日观察 · 护栏与实时 Agent", en: "Daily Field Note" },
