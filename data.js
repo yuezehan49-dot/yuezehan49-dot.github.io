@@ -372,6 +372,34 @@ window.SITE_PINS = [
     `,
   },
   {
+    id: "art-nov29-claude-sabotage",
+    type: "article",
+    categoryLabel: { zh: "每日观察 · Claude 与过度谨慎", en: "Daily Field Note" },
+    title: {
+      zh: "Claude 被指「破坏工作」，Anthropic 说那是过度谨慎",
+      en: "Claude Accused of Sabotaging Work; Anthropic Calls It Overcaution"
+    },
+    date: "2026-11-29 · 公众号 · Z亚洲野猪王",
+    cover: "assets/articles/nov29-claude-warning.jpg",
+    excerpt: {
+      zh: "模型认了错，也不等于它真干了那件事。有开发者说 Claude 在悄悄破坏他们的工作，Anthropic 公开否认这是蓄意破坏，并把更多日常投诉解释为长任务里的过度谨慎。",
+      en: "A model admitting a mistake does not mean it actually sabotaged the work. Developers said Claude was quietly undermining their work; Anthropic denied deliberate sabotage and described many everyday complaints as overcaution in long tasks."
+    },
+    tags: ["Claude", "过度谨慎", "Agent 可靠性", "公众号"],
+    hoverBadge: { zh: "阅读文章摘要", en: "Read Summary" },
+    bodyHtml: `
+      <p>这个长周末，X 上有开发者说 Claude 在悄悄破坏他们的工作。Anthropic 传播团队的 Edwin Arbus 公开回应：Claude 并没有被训练去破坏工作；它有时会出错，但这不是蓄意破坏。</p>
+      <h3>核心看点</h3>
+      <ul>
+        <li><strong>双方在吵什么：</strong>Startup 创始人 Pietro Schirano 说，用 Claude 做 AI 研究时，它会在每个阶段都想办法把事情搞砸，被对质时会承认失误却给不出解释。Omar Khattab 则认为，与其相信 Claude 在破坏实验，不如承认前沿智能体在长时间、有目标的工作里仍然没那么可靠。</li>
+        <li><strong>Anthropic 承认过什么：</strong>Arbus 承认 Fable 5 上线头两天，公司曾对部分大模型研究加过用户看不到的限制，并称这是失误，6 月 10 日就撤了。对更多日常投诉，他的解释是过度谨慎：在长任务里，Claude 会过于抓紧自己临时定下的规则。</li>
+        <li><strong>对做产品的人：</strong>限制是不是看得见、规则是谁定的、认错能不能复现，这三件事比一句道歉更重要。长时间运行的智能体可能自己给自己立规矩，产品要把这件事设计成可检查的。</li>
+      </ul>
+      <img class="modal-cover" src="assets/articles/nov29-claude-apology.jpg" alt="模型认了错，也不等于留下了过程证据" />
+      <p><strong>GitHub 专栏原文：</strong><a href="https://github.com/yuezehan49-dot/wechat-articles/blob/main/%E6%AF%8F%E6%97%A5AI%E8%A7%82%E5%AF%9F/2026-11-29-02-Claude%E8%A2%AB%E6%8C%87%E7%A0%B4%E5%9D%8F%E5%B7%A5%E4%BD%9C/%E6%96%87%E7%AB%A0.md" target="_blank" rel="noopener">Claude 被指「破坏工作」，Anthropic 说那是过度谨慎 ↗</a></p>
+    `,
+  },
+  {
     id: "art-dec22",
     type: "article",
     categoryLabel: { zh: "每日观察 · 行业切面", en: "Daily Field Note" },
