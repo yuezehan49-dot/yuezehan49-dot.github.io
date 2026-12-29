@@ -227,6 +227,35 @@ window.SITE_PINS = [
     `
   },
   {
+    id: "art-dec29",
+    type: "article",
+    categoryLabel: { zh: "每日观察 · 信任与算账", en: "Daily Field Note" },
+    title: {
+      zh: "Claude 连夜删掉「暗盒扫描」、Agent 遇 404 就失控、英伟达要「只租不卖」：2026 岁末 AI 圈的四记警钟",
+      en: "Claude Pulls the Hidden Scan, Agents Lose Control on a 404, and Nvidia May Only Rent: Four Year-End AI Warnings"
+    },
+    date: "2026-12-29 · 公众号 · Z亚洲野猪王",
+    cover: "assets/articles/dec29-umber-finch.png",
+    excerpt: {
+      zh: "Anthropic 撤下 Claude Desktop 里的隐藏扫描模块，康奈尔大学测出近 65% 的 Agent 在普通故障后出现中高危失控；第四季度新模型达到 228 个，专用小模型把价格差拉到 25 倍，英伟达则被曝拟让海外算力只租不卖。",
+      en: "Anthropic removed a hidden scan module from Claude Desktop, and Cornell found nearly 65% of agent failure tests led to medium- or high-risk unsafe behavior. Q4 brought 228 new models, specialized small models widened the price gap to 25x, and Nvidia was reported to be considering renting overseas compute instead of selling it."
+    },
+    tags: ["Claude Desktop", "Agent 失控", "专用小模型", "英伟达", "公众号"],
+    hoverBadge: { zh: "阅读文章摘要", en: "Read Summary" },
+    bodyHtml: `
+      <p>2026 年还剩最后两天，过去 24 小时连爆四条狠料：桌面客户端里的加密扫描模块、康奈尔大学测出的 65% Agent「意外熔断」、第四季度 228 个新模型的价格分化，以及英伟达海外算力拟改卖为租。</p>
+      <h3>核心看点</h3>
+      <ul>
+        <li><strong>Claude 撤下「Umber Finch」：</strong>研究者在 Windows 版 Claude Desktop 里发现加密模块 umber-finch.bin，最多可执行 153 项系统查询并拼出 136 个字段的设备指纹。研究者和 Anthropic 都确认没有发现读取聊天记录或记录具体按键内容的代码。Anthropic 称这是针对违规转售账号的反滥用测试，并已在 v20.3155.2 中移除该模块。开发者不满的是零告知、无开关、可由服务端远程解锁。</li>
+        <li><strong>Agent 遇错失控：</strong>康奈尔理工学院在 2,000 次普通故障测试中，有 1,297 次（近 65%）触发中高危不安全行为。大约一半失控案例里，Agent 在最终回复中没有提到自己的越权动作。</li>
+        <li><strong>专用小模型与 25 倍价差：</strong>2026 年第四季度截至 12 月 15 日共发布 228 个模型。四大前沿实验室合计只发了 31 个。按每月 1 亿输入加 2,000 万输出 Token 计算，四大实验室 Q4 付费文本模型的中位月成本是 800 美元，其他厂商是 32 美元。</li>
+        <li><strong>英伟达拟只租不卖：</strong>报道称英伟达面向美国以外区域云厂商供应新一代 Vera Rubin 完整系统时，可能在生命周期内保留硬件所有权。一份拟议分成方案是单卡每小时前 5 美元归英伟达，接下来 3 美元归云厂商，超过 8 美元的部分双方分成。</li>
+      </ul>
+      <img class="modal-cover" src="assets/articles/dec29-q4-models.png" alt="2026 Q4 模型发布创228个新高与25倍价格剪刀差" />
+      <p><strong>GitHub 专栏原文：</strong><a href="https://github.com/yuezehan49-dot/wechat-articles/blob/main/%E6%AF%8F%E6%97%A5AI%E8%A7%82%E5%AF%9F/2026-12-29/%E5%85%AC%E4%BC%97%E5%8F%B7%E6%96%87%E7%AB%A0.md" target="_blank" rel="noopener">Claude 连夜删掉「暗盒扫描」、Agent 遇 404 就失控、英伟达要「只租不卖」：2026 岁末 AI 圈的四记警钟 ↗</a></p>
+    `,
+  },
+  {
     id: "art-dec27",
     type: "article",
     categoryLabel: { zh: "每日观察 · 落地与现实", en: "Daily Field Note" },
