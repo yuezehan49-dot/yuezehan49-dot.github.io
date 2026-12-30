@@ -227,6 +227,35 @@ window.SITE_PINS = [
     `
   },
   {
+    id: "art-dec30",
+    type: "article",
+    categoryLabel: { zh: "每日观察 · 安全与算力", en: "Daily Field Note" },
+    title: {
+      zh: "Gemini 4 代码圣诞失窃、英伟达一年狂投 700 亿美元、摩尔线程亮出十万卡方案：2026 倒数第二天的 AI 圈大乱斗",
+      en: "Gemini 4 Code Stolen Over Christmas, Nvidia Invests $70 Billion in a Year, and Moore Threads Unveils a 100,000-GPU Plan"
+    },
+    date: "2026-12-30 · 公众号 · Z亚洲野猪王",
+    cover: "assets/articles/dec30-gemini-breach.png",
+    excerpt: {
+      zh: "Google 证实平安夜与圣诞节期间遭黑客潜入，Gemini 4 部分模型代码被盗；公安部刑侦局预警 AI 辅助金融网攻，超 50 家非银支付机构结算账户中招。英伟达 2026 年参与 139 笔投资、部署超 700 亿美元，摩尔线程则亮出 MTT S6000 与十万卡集群设计。",
+      en: "Google confirmed a Christmas intrusion that stole some Gemini 4 model code, and China's Ministry of Public Security warned of AI-assisted attacks on more than 50 non-bank payment institutions. Nvidia joined 139 startup deals in 2026 and deployed more than $70 billion, while Moore Threads unveiled the MTT S6000 and a 100,000-GPU cluster design."
+    },
+    tags: ["Gemini 4", "AI 安全", "英伟达投资", "摩尔线程", "公众号"],
+    hoverBadge: { zh: "阅读文章摘要", en: "Read Summary" },
+    bodyHtml: `
+      <p>离 2027 年只剩最后 48 小时，过去 24 小时的 AI 圈把安全攻防和算力资本战同时推向高潮：Gemini 4 部分模型代码在圣诞假期被盗，国内金融账户遭 AI 辅助网攻，英伟达年终投资账本和摩尔线程的十万卡方案也一起摆上了台面。</p>
+      <h3>核心看点</h3>
+      <ul>
+        <li><strong>Gemini 4 代码圣诞失窃：</strong>Google 证实 12 月 24 日至 25 日遭网络入侵，黑客利用员工凭证漏洞进入模型测试环境，拷走了已公开发布的 Gemini 4 Hydrogen 和 Gemini 4 Carbon 的部分代码。Google 称尚未发现未发布的前沿模型遭访问。</li>
+        <li><strong>AI 辅助金融网攻预警：</strong>公安部刑侦局 12 月 29 日发布紧急安全提醒。披露案情显示，AI 辅助黑客已攻破内地超过 50 家非银支付机构关联的结算账户，攻击者专挑银企直连自动转账，并常在夜间、周末和节假日动手。</li>
+        <li><strong>英伟达 2026 投资账本：</strong>英伟达全年参与 139 笔初创公司投资，超过 2025 年与 2024 年两年之和。CNBC 统计其 2026 年对外投资部署至少 700 亿美元。</li>
+        <li><strong>摩尔线程十万卡方案：</strong>摩尔线程发布面向训练的 MTT S6000、专用推理芯片 MTT T1000，以及可互联 10 万张 GPU 的集群架构设计。公司同时披露这批新产品目前尚无销售收入，也没有公布官方定价与量产交付时间表。</li>
+      </ul>
+      <img class="modal-cover" src="assets/articles/dec30-nvidia-deals.png" alt="英伟达2026年139笔投资与标志性重仓账本" />
+      <p><strong>GitHub 专栏原文：</strong><a href="https://github.com/yuezehan49-dot/wechat-articles/blob/main/%E6%AF%8F%E6%97%A5AI%E8%A7%82%E5%AF%9F/2026-12-30/%E5%85%AC%E4%BC%97%E5%8F%B7%E6%96%87%E7%AB%A0.md" target="_blank" rel="noopener">Gemini 4 代码圣诞失窃、英伟达一年狂投 700 亿美元、摩尔线程亮出十万卡方案：2026 倒数第二天的 AI 圈大乱斗 ↗</a></p>
+    `,
+  },
+  {
     id: "art-dec29",
     type: "article",
     categoryLabel: { zh: "每日观察 · 信任与算账", en: "Daily Field Note" },
