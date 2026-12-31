@@ -227,6 +227,35 @@ window.SITE_PINS = [
     `
   },
   {
+    id: "art-dec31",
+    type: "article",
+    categoryLabel: { zh: "每日观察 · 安全与端侧", en: "Daily Field Note" },
+    title: {
+      zh: "Anthropic 圣诞周惊险拦下黑客、字节开源 Agent 爆 10 分漏洞、254 KB 语音模型跑进单片机：2026 收官日的 AI 冰与火",
+      en: "Anthropic Blocks a Christmas-Week Intrusion, ByteDance's Open-Source Agent Has a 10.0 Flaw, and a 254 KB Voice Model Runs on a Microcontroller"
+    },
+    date: "2026-12-31 · 公众号 · Z亚洲野猪王",
+    cover: "assets/articles/dec31-three-labs.png",
+    excerpt: {
+      zh: "Anthropic CEO Dario Amodei 证实圣诞周拦下一起类似 Google 遭袭的入侵，并呼吁把安全放在竞速发模型之前；字节开源桌面 Agent UI-TARS 爆出 CVSS 10.0 漏洞且遭在野利用。英伟达开源多虚拟机沙盒 NOCA，254 KB 的 Kanti Tiny 与约 34 MB、支持 75 种语言的 Telegram TinyASR 则把端侧语音压到很小。",
+      en: "Anthropic CEO Dario Amodei confirmed the company blocked a Christmas-week intrusion similar to the Google attack and urged putting security ahead of racing out models. ByteDance's open-source desktop agent UI-TARS disclosed a CVSS 10.0 flaw that is being exploited in the wild. Nvidia open-sourced the multi-VM sandbox NOCA, while the 254 KB Kanti Tiny and the roughly 34 MB Telegram TinyASR, which supports 75 languages, pushed on-device speech models much smaller."
+    },
+    tags: ["Anthropic", "UI-TARS", "NVIDIA NOCA", "端侧语音", "公众号"],
+    hoverBadge: { zh: "阅读文章摘要", en: "Read Summary" },
+    bodyHtml: `
+      <p>2026 年的最后一天，AI 圈一边是前沿实验室和开源 Agent 的安全警报，一边是多虚拟机沙盒和极小端侧语音模型交出的工程答卷。</p>
+      <h3>核心看点</h3>
+      <ul>
+        <li><strong>Anthropic 拦下圣诞周入侵：</strong>路透社与法新社报道，Anthropic 在圣诞周侦测并挫败了针对其系统的入侵企图。CEO Dario Amodei 表示，防住黑客仍带有运气成分，并呼吁 AI 安全必须优先于更快地迭代新模型。</li>
+        <li><strong>UI-TARS 满分漏洞：</strong>字节跳动开源桌面 Agent UI-TARS-desktop 的 MCP HTTP 服务器被披露存在 CVSS 10.0 远程命令执行漏洞。GitHub 上的修复没有重新发布到 npm，VulnCheck 已将其列入在野利用目录。</li>
+        <li><strong>英伟达开源 NOCA：</strong>NVIDIA NOCA 以 Apache 2.0 协议开源，提供模型无关的多虚拟机强隔离沙盒，用来运行能操控电脑桌面的 Computer-Use Agent。</li>
+        <li><strong>端侧语音极限瘦身：</strong>纯 C99 的英文语音合成模型 Kanti Tiny 只有 254 KB，可在 ESP32-C3 上离线发声；Telegram TinyASR 约 34 MB，支持 75 种语言。</li>
+      </ul>
+      <img class="modal-cover" src="assets/articles/dec31-ui-tars.png" alt="字节开源AI Agent项目UI-TARS满分漏洞与npm补丁断层" />
+      <p><strong>GitHub 专栏原文：</strong><a href="https://github.com/yuezehan49-dot/wechat-articles/blob/main/%E6%AF%8F%E6%97%A5AI%E8%A7%82%E5%AF%9F/2026-12-31/%E5%85%AC%E4%BC%97%E5%8F%B7%E6%96%87%E7%AB%A0.md" target="_blank" rel="noopener">Anthropic 圣诞周惊险拦下黑客、字节开源 Agent 爆 10 分漏洞、254 KB 语音模型跑进单片机：2026 收官日的 AI 冰与火 ↗</a></p>
+    `,
+  },
+  {
     id: "art-dec30",
     type: "article",
     categoryLabel: { zh: "每日观察 · 安全与算力", en: "Daily Field Note" },
