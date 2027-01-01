@@ -227,6 +227,35 @@ window.SITE_PINS = [
     `
   },
   {
+    id: "art-jan01",
+    type: "article",
+    categoryLabel: { zh: "每日观察 · 模型与规则", en: "Daily Field Note" },
+    title: {
+      zh: "马斯克放开年王炸 Grok 5、Google 元旦悄悄涨价翻倍、中国《人工智能法》草案全文落地：2027 第一天的 AI 圈四记重锤",
+      en: "Musk Opens the Year with Grok 5, Google Quietly Doubles Prices on New Year's Day, and China's Draft AI Law Lands in Full: Four Heavy Blows on the First Day of 2027"
+    },
+    date: "2027-01-01 · 公众号 · Z亚洲野猪王",
+    cover: "assets/articles/jan01-grok5.png",
+    excerpt: {
+      zh: "SpaceX Super Intelligence 放出 Grok 5 Beta，独立评测得分较上一代跃升 26 分；Google 在 1 月 1 日结束 Gemini Flash 推广价，API 价格翻倍。中国《人工智能法（草案）》81 条全文公开征求意见，腾讯云则预览开源微虚拟机沙盒 Cube Sandbox 1.0。",
+      en: "SpaceX Super Intelligence released Grok 5 Beta, with independent evaluation scores up 26 points from the previous generation. Google ended the Gemini Flash promotional rate on January 1, doubling API prices. The full 81 articles of China's draft AI law were opened for public comment, and Tencent Cloud previewed the open-source microVM sandbox Cube Sandbox 1.0."
+    },
+    tags: ["Grok 5", "Gemini Flash", "人工智能法", "Cube Sandbox", "公众号"],
+    hoverBadge: { zh: "阅读文章摘要", en: "Read Summary" },
+    bodyHtml: `
+      <p>2027 年的第一天，模型、价格、立法和基础设施四条战线同时换挡：Grok 5 Beta 开年亮相，Gemini Flash 的推广价结束，中国《人工智能法（草案）》全文公开，腾讯云预览 Cube Sandbox 1.0。</p>
+      <h3>核心看点</h3>
+      <ul>
+        <li><strong>Grok 5 Beta 开年亮相：</strong>SpaceX Super Intelligence 向 Ultra 订阅用户和受邀开发者开放 Grok 5 Beta。Artificial Analysis 的 Intelligence Index 给出 60 分，较 Grok 4.7 的 34 分跃升 26 分；演示中超过 350 个并行 Agent 搭出了一款完整的旧金山赛车游戏。</li>
+        <li><strong>Gemini Flash 价格翻倍：</strong>2027 年 1 月 1 日起，Google 将 Gemini 3.8 Flash 与 Gemini 3.6 Flash 的 API 价格全面翻倍。标准版输入从 0.75 美元升至 1.50 美元、输出从 3.75 美元升至 7.50 美元（每百万 Token）；Flash-Lite 维持 0.30 美元输入、2.50 美元输出。</li>
+        <li><strong>《人工智能法（草案）》全文公开：</strong>全部 81 条正文公开征求意见，截止日期为 2027 年 1 月 29 日。草案第 27 条明确，AI Agent 对外作出的要约或承诺，默认视同本人的意思表示；对特别严重违法行为，最高可处企业 1,000 万元罚款。</li>
+        <li><strong>Cube Sandbox 1.0：</strong>腾讯云预览基于 RustVMM + KVM 微虚拟机的开源 Agent 沙盒，Apache 2.0 协议。裸金属基准下单沙盒冷启动平均低于 60 毫秒，底层技术已在生产环境扛过约 100 亿次调用。</li>
+      </ul>
+      <img class="modal-cover" src="assets/articles/jan01-gemini-flash.png" alt="2027年1月1日Google Gemini Flash API 涨价前后对比" />
+      <p><strong>GitHub 专栏原文：</strong><a href="https://github.com/yuezehan49-dot/wechat-articles/blob/main/%E6%AF%8F%E6%97%A5AI%E8%A7%82%E5%AF%9F/2027-01-01/%E5%85%AC%E4%BC%97%E5%8F%B7%E6%96%87%E7%AB%A0.md" target="_blank" rel="noopener">马斯克放开年王炸 Grok 5、Google 元旦悄悄涨价翻倍、中国《人工智能法》草案全文落地：2027 第一天的 AI 圈四记重锤 ↗</a></p>
+    `,
+  },
+  {
     id: "art-dec31",
     type: "article",
     categoryLabel: { zh: "每日观察 · 安全与端侧", en: "Daily Field Note" },
