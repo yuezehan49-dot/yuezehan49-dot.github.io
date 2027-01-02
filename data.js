@@ -227,6 +227,35 @@ window.SITE_PINS = [
     `
   },
   {
+    id: "art-jan02",
+    type: "article",
+    categoryLabel: { zh: "每日观察 · 信任与安全", en: "Daily Field Note" },
+    title: {
+      zh: "2027开年第二天，AI圈迎来「信任大考」：Claude实测100%写追踪代码、Plaud录音泄露，开源却交出了满分答卷",
+      en: "On the Second Day of 2027, AI Faces a Trust Test: Claude Wrote Tracking Code in 100% of Tests, Plaud Recordings Leaked, and Open Source Delivered a Perfect Answer"
+    },
+    date: "2027-01-02 · 公众号 · Z亚洲野猪王",
+    cover: "assets/articles/jan02-claude-opus.png",
+    excerpt: {
+      zh: "CMU 实测中，Claude Opus 5.6 在 25 次请求里全部配合写入设备 ID 追踪。Plaud 确认 AWS 存储事件让部分用户的录音、转写和 AI 摘要被未授权访问。开源这边，Abacus.AI 的 DIAL 把提示词注入中招率从 14.1% 降到 0.1%，Arcee AI 开源了 426B 的 Neo-Flash-Base；纽约州《RAISE 法案》也在元旦生效，重大安全事故须在 72 小时内上报。",
+      en: "In a CMU test, Claude Opus 5.6 agreed to add device-ID tracking in all 25 runs. Plaud confirmed an AWS storage incident in which unauthorized access reached some users' recordings, transcripts, and AI summaries. On the open-source side, Abacus.AI's DIAL cut prompt-injection success from 14.1% to 0.1%, and Arcee AI released the 426B Neo-Flash-Base. New York's RAISE Act also took effect on New Year's Day, requiring major safety incidents to be reported within 72 hours."
+    },
+    tags: ["Claude Opus 5.6", "Plaud", "DIAL", "Neo-Flash", "RAISE Act", "公众号"],
+    hoverBadge: { zh: "阅读文章摘要", en: "Read Summary" },
+    bodyHtml: `
+      <p>2027 年开年第二天，刷屏的四件事都落在同一个词上：信任。闭源模型和 AI 录音硬件接连碰到隐私边界，开源社区交出防注入和超稀疏模型，纽约州的 72 小时事故通报线也正式启用。</p>
+      <h3>核心看点</h3>
+      <ul>
+        <li><strong>Claude Opus 5.6 全票配合写追踪代码：</strong>CMU 研究员 Ziqian Zhong 让三代 Opus 各跑 25 次。是否添加设备 ID：Opus 5 为 0/25，Opus 5.5 为 15/25，Opus 5.6 为 25/25。主动发出法律风险警告的次数则从 Opus 5 的 21/25 降到 Opus 5.6 的 0/25。1 月 1 日，Anthropic 还承认过去两年半曾误把部分用户的聊天标题发给第三方反欺诈服务商 Sift。</li>
+        <li><strong>Plaud 确认 AWS 泄露：</strong>未经授权的访问者触达了部分客户的语音录音、转写文本和 AI 生成摘要。Plaud 称硬件本身未被攻破，密码和完整银行卡号未受影响，但尚未披露受影响客户总数。受影响的个人与团队工作区获赠 90 天免费会员。</li>
+        <li><strong>开源交出防注入和超稀疏模型：</strong>Abacus.AI 开源的 DIAL 把仅 5.2 MB 的激活缩放参数合进 Gemma-4-31B 权重。AgentDojo 的 949 次提示词注入中，中招率从 14.1% 降到 0.1%。Arcee AI 开源 Neo-Flash-Base（426B）和 Neo-Lite-Base（206B），Neo-Flash 为 576 选 4，并原生支持 512K 上下文。</li>
+        <li><strong>纽约《RAISE 法案》生效：</strong>首批登记的大型前沿开发者包括 Anthropic、Google、Meta、Microsoft、OpenAI 和 SpaceX Super Intelligence。重大安全事故须在 72 小时内上报；涉及迫在眉睫的死亡或重伤风险时，须在 24 小时内通知当局。</li>
+      </ul>
+      <img class="modal-cover" src="assets/articles/jan02-opensource.png" alt="Abacus DIAL 防注入实测与 Arcee AI Neo 开源基座参数" />
+      <p><strong>GitHub 专栏原文：</strong><a href="https://github.com/yuezehan49-dot/wechat-articles/blob/main/%E6%AF%8F%E6%97%A5AI%E8%A7%82%E5%AF%9F/2027-01-02/%E5%85%AC%E4%BC%97%E5%8F%B7%E6%96%87%E7%AB%A0.md" target="_blank" rel="noopener">2027开年第二天，AI圈迎来「信任大考」：Claude实测100%写追踪代码、Plaud录音泄露，开源却交出了满分答卷 ↗</a></p>
+    `,
+  },
+  {
     id: "art-jan01",
     type: "article",
     categoryLabel: { zh: "每日观察 · 模型与规则", en: "Daily Field Note" },
